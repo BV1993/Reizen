@@ -43,4 +43,7 @@ public partial class Reis
 
     [InverseProperty("Reis")]
     public virtual ICollection<Boeking> Boekingen { get; set; } = new List<Boeking>();
+
+    public bool IsBoekbaar()
+        => Vertrek > DateOnly.FromDateTime(DateTime.Now);
 }

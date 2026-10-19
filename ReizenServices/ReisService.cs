@@ -19,4 +19,7 @@ public class ReisService
 
     public IEnumerable<Reis> GetReizenVanBestemming(string code)
         => _reisRepository.GetReizenVanBestemming(code);
+
+    public void AddReizigers(int reisId, int aantalVolwassenen, int aantalKinderen)
+        => _reisRepository.AddReizigers(reisId, aantalVolwassenen, aantalKinderen);
 }

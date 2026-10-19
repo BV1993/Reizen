@@ -24,4 +24,13 @@ public class SQLReisRepository:IReisRepository
                 .Where(r => r.Bestemmingcode == code)
                 .OrderBy(r => r.Vertrek)
                 .AsNoTracking();
+
+    public void AddReizigers(int reisId, int aantalVolwassenen, int aantalKinderen)
+    {
+        var reis = _context.Reizen.Find(reisId);
+        reis.AantalVolwassenen += aantalVolwassenen;
+        reis.AantalKinderen += aantalKinderen;
+        _context.Update(reis);
+        _context.SaveChanges();
+    }
 }

@@ -19,7 +19,7 @@
 	<input asp-for="PrijsPerPersoon" value="@Model.PrijsPerPersoon" type="hidden" />
 	@*Zoek formulier*@
 	<label asp-for="Zoekterm"></label>
-	<input asp-for="Zoekterm" />
+	<input asp-for="Zoekterm" autofocus />
 	<input type="submit" value="Zoeken" class="btn btn-primary" />
 	<span asp-validation-for="Zoekterm" class="text-danger"></span>
 </form>

@@ -109,6 +109,7 @@ public class HomeController : Controller
                 model.AantalKinderen,
                 model.AnnulatieVerzekering
             );
+            _reisService.AddReizigers(model.ReisId, model.AantalVolwassenen, model.AantalKinderen);
             return RedirectToAction(nameof(BoekenSuccesvol), new { boekingId = boekingId});
         }
         return View(nameof(Boeken), model);

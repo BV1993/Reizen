@@ -22,7 +22,7 @@
                 <td>@Html.DisplayFor(r => reis.PrijsPerPersoon)</td>
                 <td>@reis.AantalDagen</td>
                 <td>
-                    @if(@reis.Vertrek > @DateOnly.FromDateTime(DateTime.Now))
+                    @if(@reis.IsBoekbaar())
                     {
                         <a asp-action="Reis" asp-route-reisId="@reis.Id">Boeken</a>
                     }
