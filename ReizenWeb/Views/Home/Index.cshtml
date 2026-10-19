@@ -6,6 +6,6 @@
 <ul>
     @foreach(var werelddeel in Model)
     {
-        <li><a asp-action="Werelddeel" asp-route-werelddeelId="@werelddeel.Id">@werelddeel.Naam</a></li>
+        <li><a asp-controller="Werelddeel" asp-action="Index" asp-route-werelddeelId="@werelddeel.Id">@werelddeel.Naam</a></li>
     }
 </ul>

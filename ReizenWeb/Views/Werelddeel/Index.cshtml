@@ -6,6 +6,6 @@
 <ul>
     @foreach (var land in Model)
     {
-        <li><a asp-action="Land" asp-route-landId="@land.Id">@land.Naam</a></li>
+        <li><a asp-controller="Land" asp-action="Index" asp-route-landId="@land.Id">@land.Naam</a></li>
     }
 </ul>

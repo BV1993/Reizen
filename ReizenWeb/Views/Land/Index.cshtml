@@ -8,6 +8,6 @@
 <ul>
     @foreach (var bestemming in Model)
     {
-        <li><a asp-action="Bestemming" asp-route-code="@bestemming.Code">@bestemming.Plaats</a></li>
+        <li><a asp-controller="Bestemming" asp-action="Index" asp-route-code="@bestemming.Code">@bestemming.Plaats</a></li>
     }
 </ul>

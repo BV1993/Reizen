@@ -15,16 +15,16 @@
         </tr>
     </thead>
     <tbody>
-        @foreach(var reis in Model)
+        @foreach (var reis in Model)
         {
             <tr>
                 <td>@reis.Vertrek</td>
                 <td>@Html.DisplayFor(r => reis.PrijsPerPersoon)</td>
                 <td>@reis.AantalDagen</td>
                 <td>
-                    @if(@reis.IsBoekbaar())
+                    @if (@reis.IsBoekbaar())
                     {
-                        <a asp-action="Reis" asp-route-reisId="@reis.Id">Boeken</a>
+                        <a asp-controller="Reis" asp-action="Index" asp-route-reisId="@reis.Id">Boeken</a>
                     }
                 </td>
             </tr>

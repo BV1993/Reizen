@@ -35,7 +35,7 @@
 		</tr>
 	</thead>
 	<tbody>
-		@foreach(var klant in Model.Klanten)
+		@foreach (var klant in Model.Klanten)
 		{
 			<tr>
 				<td>@klant.Familienaam</td>
@@ -44,7 +44,7 @@
 				<td>@klant.Woonplaats.Postcode</td>
 				<td>@klant.Woonplaats.Naam</td>
 				<td>
-					<a asp-action="Boeken" asp-route-reisId="@Model.ReisId" asp-route-klantId="@klant.Id">Boeken</a>
+					<a asp-controller="Boeken" asp-action="Index" asp-route-reisId="@Model.ReisId" asp-route-klantId="@klant.Id">Boeken</a>
 				</td>
 			</tr>
 		}

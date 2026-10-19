@@ -38,47 +38,6 @@ public class HomeController : Controller
         return View(_werelddeelService.GetAll());
     }
 
-    public IActionResult Werelddeel(int werelddeelId)
-    {
-        ViewBag.Werelddeel = _werelddeelService.Get(werelddeelId).Naam;
-        return View(_landService.GetLandenVanWerelddeel(werelddeelId));
-    }
-
-    public IActionResult Land(int landId)
-    {
-        ViewBag.Land = _landService.Get(landId).Naam;
-        return View(_bestemmingService.GetBestemmingenVanLand(landId));
-    }
-
-    public IActionResult Bestemming(string code)
-    {
-        ViewBag.Plaats = _bestemmingService.Get(code).Plaats;
-        return View(_reisService.GetReizenVanBestemming(code));
-    }
-
-    public IActionResult Reis(int reisId)
-    {
-        var reis = _reisService.Get(reisId);
-        return View(new ZoekKlantViewModel()
-        {
-            ReisId = reis.Id,
-            Bestemming = _bestemmingService.Get(reis.Bestemmingcode).Plaats,
-            Vertrek = reis.Vertrek,
-            AantalDagen = reis.AantalDagen,
-            PrijsPerPersoon = reis.PrijsPerPersoon
-        });
-    }
-
-    [HttpPost]
-    public IActionResult KlantZoeken(ZoekKlantViewModel model)
-    {
-        if (this.ModelState.IsValid)
-        {
-            model.Klanten = _klantService.GetKlantenMetInFamilienaam(model.Zoekterm);
-        }
-        return View(nameof(Reis), model);
-    }
-
     public IActionResult Boeken(int reisId, int klantId)
     {
         Reis reis = _reisService.Get(reisId);
