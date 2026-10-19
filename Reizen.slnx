@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ReizenData/ReizenData.csproj" />
+  <Project Path="ReizenServices/ReizenServices.csproj" />
+  <Project Path="ReizenWeb/ReizenWeb.csproj" />
+</Solution>

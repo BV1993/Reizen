@@ -1,0 +1,37 @@
+﻿@model BoekReisViewModel
+@{
+	ViewData["Title"] = "Boeken";
+}
+<h1 class="display-4">Reis</h1>
+<p class="fw-bold">Bestemmming</p>
+<p>@Model.Bestemming</p>
+<p class="fw-bold">Vertrek</p>
+<p>@Model.Vertrek</p>
+<p class="fw-bold">Aantal dagen</p>
+<p>@Model.AantalDagen</p>
+<p class="fw-bold">Prijs per persoon</p>
+<p>@Html.DisplayFor(m => Model.PrijsPerPersoon)</p>
+<h1 class="display-4">Klant</h1>
+<p>
+	@Model.KlantNaam<br />
+	@Model.KlantAdres<br />
+	@Model.KlantWoonplaats
+</p>
+<form asp-action="BoekenVerwerking" method="post">
+	@*Verborgen velden*@
+	<input asp-for="Bestemming" value="@Model.Bestemming" type="hidden" />
+	<input asp-for="Vertrek" value="@Model.Vertrek" type="hidden" />
+	<input asp-for="AantalDagen" value="@Model.AantalDagen" type="hidden" />
+	<input asp-for="PrijsPerPersoon" value="@Model.PrijsPerPersoon" type="hidden" />
+	<input asp-for="KlantNaam" value="@Model.KlantNaam" type="hidden" />
+	<input asp-for="KlantAdres" value="@Model.KlantAdres" type="hidden" />
+	<input asp-for="KlantWoonplaats" value="@Model.KlantWoonplaats" type="hidden" />
+	@*Boekingsformulier*@
+	<label asp-for="AantalVolwassenen"></label><br />
+	<input asp-for="AantalVolwassenen" />
+	<span asp-validation-for="AantalVolwassenen" class="text-danger"></span><br />
+	<label asp-for="AantalKinderen"></label><br />
+	<input asp-for="AantalKinderen" /><br />
+	<input asp-for="AnnulatieVerzekering" /><label asp-for="AnnulatieVerzekering"></label><br />
+	<input type="submit" value="Boeken" class="btn btn-primary" />
+</form>

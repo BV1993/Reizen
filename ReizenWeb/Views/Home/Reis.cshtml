@@ -1,0 +1,52 @@
+﻿@model ZoekKlantViewModel
+@{
+	ViewData["Title"] = Model.Bestemming;
+}
+<p class="fw-bold">Bestemmming</p>
+<p>@Model.Bestemming</p>
+<p class="fw-bold">Vertrek</p>
+<p>@Model.Vertrek</p>
+<p class="fw-bold">Aantal dagen</p>
+<p>@Model.AantalDagen</p>
+<p class="fw-bold">Prijs per persoon</p>
+<p>@Html.DisplayFor(m => Model.PrijsPerPersoon)</p>
+<form asp-action="KlantZoeken" method="post">
+	@*Verborgen velden*@
+	<input asp-for="ReisId" value="@Model.ReisId" type="hidden" />
+	<input asp-for="Bestemming" value="@Model.Bestemming" type="hidden" />
+	<input asp-for="Vertrek" value="@Model.Vertrek" type="hidden" />
+	<input asp-for="AantalDagen" value="@Model.AantalDagen" type="hidden" />
+	<input asp-for="PrijsPerPersoon" value="@Model.PrijsPerPersoon" type="hidden" />
+	@*Zoek formulier*@
+	<label asp-for="Zoekterm"></label>
+	<input asp-for="Zoekterm" />
+	<input type="submit" value="Zoeken" class="btn btn-primary" />
+	<span asp-validation-for="Zoekterm" class="text-danger"></span>
+</form>
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<td>Familienaam</td>
+			<td>Voornaam</td>
+			<td>Adres</td>
+			<td>Postcode</td>
+			<td>Woonplaats</td>
+			<td>Boeken</td>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach(var klant in Model.Klanten)
+		{
+			<tr>
+				<td>@klant.Familienaam</td>
+				<td>@klant.Voornaam</td>
+				<td>@klant.Adres</td>
+				<td>@klant.Woonplaats.Postcode</td>
+				<td>@klant.Woonplaats.Naam</td>
+				<td>
+					<a asp-action="Boeken" asp-route-reisId="@Model.ReisId" asp-route-klantId="@klant.Id">Boeken</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

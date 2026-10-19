@@ -1,0 +1,13 @@
+﻿@model IEnumerable<Bestemming>
+@{
+    ViewData["Title"] = ViewBag.Land;
+    var url = "~/img/vlaggen/" + ViewBag.Land + ".png";
+}
+<h1 class="display-4">@ViewBag.Land</h1>
+<img src="@url" asp-append-version="true" alt="@ViewBag.Land" />
+<ul>
+    @foreach (var bestemming in Model)
+    {
+        <li><a asp-action="Bestemming" asp-route-code="@bestemming.Code">@bestemming.Plaats</a></li>
+    }
+</ul>

@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Reis>
+@{
+    ViewData["Title"] = ViewBag.Plaats;
+    var url = "~/img/bestemmingen/" + ViewBag.Plaats + ".jpg";
+}
+<h1 class="display-4">@ViewBag.Plaats</h1>
+<img src="@url" asp-append-version="true" alt="@ViewBag.Plaats" />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <td>Vertek</td>
+            <td>Prijs per persoon</td>
+            <td>Aantal dagen</td>
+            <td>Boeken</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var reis in Model)
+        {
+            <tr>
+                <td>@reis.Vertrek</td>
+                <td>@Html.DisplayFor(r => reis.PrijsPerPersoon)</td>
+                <td>@reis.AantalDagen</td>
+                <td>
+                    @if(@reis.Vertrek > @DateOnly.FromDateTime(DateTime.Now))
+                    {
+                        <a asp-action="Reis" asp-route-reisId="@reis.Id">Boeken</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
