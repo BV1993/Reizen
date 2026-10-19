@@ -10,7 +10,7 @@
 <p>@Model.AantalDagen</p>
 <p class="fw-bold">Prijs per persoon</p>
 <p>@Html.DisplayFor(m => Model.PrijsPerPersoon)</p>
-<form asp-action="KlantZoeken" method="post">
+<form asp-action="KlantZoeken" method="get">
 	@*Verborgen velden*@
 	<input asp-for="ReisId" value="@Model.ReisId" type="hidden" />
 	<input asp-for="Bestemming" value="@Model.Bestemming" type="hidden" />

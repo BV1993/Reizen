@@ -7,8 +7,8 @@ namespace ReizenWeb.Controllers;
 
 public class WerelddeelController : Controller
 {
-    WerelddeelService _werelddeelService;
-    LandService _landService;
+    private readonly WerelddeelService _werelddeelService;
+    private readonly LandService _landService;
     public WerelddeelController(
         WerelddeelService werelddeelService,
         LandService landService

@@ -20,6 +20,7 @@ public class BoekReisViewModel
 
     [Range(1, int.MaxValue, ErrorMessage = "Minstens 1 volwassen reiziger!")]
     public int AantalVolwassenen { get; set; }
+    [Range(0,int.MaxValue, ErrorMessage = "Een negatief aantal kinderen mag niet!")]
     public int AantalKinderen { get; set; }
     public bool AnnulatieVerzekering { get; set; }
 }

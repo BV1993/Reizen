@@ -34,7 +34,7 @@ public class ReisController : Controller
         });
     }
 
-    [HttpPost]
+    [HttpGet]
     public IActionResult KlantZoeken(ZoekKlantViewModel model)
     {
         if (this.ModelState.IsValid)

@@ -42,6 +42,7 @@ public class BoekenController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult BoekenVerwerking(BoekReisViewModel model)
     {
         if (this.ModelState.IsValid)

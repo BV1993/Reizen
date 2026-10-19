@@ -37,48 +37,7 @@ public class HomeController : Controller
     {
         return View(_werelddeelService.GetAll());
     }
-
-    public IActionResult Boeken(int reisId, int klantId)
-    {
-        Reis reis = _reisService.Get(reisId);
-        Klant klant = _klantService.Get(klantId);
-        return View(new BoekReisViewModel()
-        {
-            ReisId = reisId,
-            KlantId = klantId,
-            Bestemming = _bestemmingService.Get(reis.Bestemmingcode).Plaats,
-            Vertrek = reis.Vertrek,
-            AantalDagen = reis.AantalDagen,
-            PrijsPerPersoon = reis.PrijsPerPersoon,
-            KlantNaam = $"{klant.Voornaam} {klant.Familienaam}",
-            KlantAdres = klant.Adres,
-            KlantWoonplaats = $"{klant.Woonplaats.Postcode} {klant.Woonplaats.Naam}"
-        }) ;
-    }
-
-    public IActionResult BoekenVerwerking(BoekReisViewModel model)
-    {
-        if (this.ModelState.IsValid)
-        { 
-            int boekingId = _boekingService.Add(
-                model.ReisId,
-                model.KlantId,
-                DateOnly.FromDateTime(DateTime.Now),
-                model.AantalVolwassenen,
-                model.AantalKinderen,
-                model.AnnulatieVerzekering
-            );
-            _reisService.AddReizigers(model.ReisId, model.AantalVolwassenen, model.AantalKinderen);
-            return RedirectToAction(nameof(BoekenSuccesvol), new { boekingId = boekingId});
-        }
-        return View(nameof(Boeken), model);
-    }
-
-    public IActionResult BoekenSuccesvol(int boekingId)
-    {
-        return View(boekingId);
-    }
-
+    
     public IActionResult Privacy()
     {
         return View();
