@@ -13,9 +13,9 @@ public class SQLBoekingRepository:IBoekingRepository
         _context = context;
     }
 
-    public void Add(int reisId, int klantId, DateOnly geboektOp, int aantalVolwassenen, int aantalKinderen, bool annulatieVerzekering)
+    public int Add(int reisId, int klantId, DateOnly geboektOp, int aantalVolwassenen, int aantalKinderen, bool annulatieVerzekering)
     {
-        _context.Boekingen.Add(new Boeking()
+        Boeking boeking = new Boeking()
         {
             Reisid = reisId,
             Klantid = klantId,
@@ -23,7 +23,9 @@ public class SQLBoekingRepository:IBoekingRepository
             AantalVolwassenen = aantalVolwassenen,
             AantalKinderen = aantalKinderen,
             AnnulatieVerzekering = annulatieVerzekering
-        });
+        };
+        _context.Boekingen.Add(boeking);
         _context.SaveChanges();
+        return boeking.Id;
     }
 }

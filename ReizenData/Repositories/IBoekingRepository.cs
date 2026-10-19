@@ -6,7 +6,7 @@ namespace ReizenData.Repositories;
 
 public interface IBoekingRepository
 {
-    public void Add(
+    public int Add(
         int reisId,
         int klantId,
         DateOnly geboektOp,

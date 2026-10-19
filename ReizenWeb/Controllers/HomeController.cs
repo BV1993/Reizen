@@ -100,8 +100,8 @@ public class HomeController : Controller
     public IActionResult BoekenVerwerking(BoekReisViewModel model)
     {
         if (this.ModelState.IsValid)
-        {
-            _boekingService.Add(
+        { 
+            int boekingId = _boekingService.Add(
                 model.ReisId,
                 model.KlantId,
                 DateOnly.FromDateTime(DateTime.Now),
@@ -109,8 +109,14 @@ public class HomeController : Controller
                 model.AantalKinderen,
                 model.AnnulatieVerzekering
             );
+            return RedirectToAction(nameof(BoekenSuccesvol), new { boekingId = boekingId});
         }
         return View(nameof(Boeken), model);
+    }
+
+    public IActionResult BoekenSuccesvol(int boekingId)
+    {
+        return View(boekingId);
     }
 
     public IActionResult Privacy()

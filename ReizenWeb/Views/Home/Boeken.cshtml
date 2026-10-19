@@ -19,6 +19,8 @@
 </p>
 <form asp-action="BoekenVerwerking" method="post">
 	@*Verborgen velden*@
+	<input asp-for="ReisId" value="@Model.ReisId" type="hidden" />
+	<input asp-for="KlantId" value="@Model.KlantId" type="hidden" />
 	<input asp-for="Bestemming" value="@Model.Bestemming" type="hidden" />
 	<input asp-for="Vertrek" value="@Model.Vertrek" type="hidden" />
 	<input asp-for="AantalDagen" value="@Model.AantalDagen" type="hidden" />
