@@ -1,0 +1,34 @@
+﻿@model ZoekBestemmingViewModel
+@{
+	ViewData["Titel"] = "Zoek bestemming";
+}
+<form asp-action="ZoekBestemmingen" method="get">
+	<label asp-for="Zoekterm"></label>
+	<input asp-for="Zoekterm" />
+	<input type="submit" value="Zoek" class="btn btn-primary" />
+	<span asp-validation-for="Zoekterm" class="text-danger"></span>
+</form>
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<td>Plaats</td>
+			<td>Land</td>
+			<td>Werelddeel</td>
+		</tr>
+	</thead>
+	<tbody>
+		@if(Model.Bestemmingen.Count() != 0)
+		{
+			foreach(var bestemming in Model.Bestemmingen)
+			{
+				<tr>
+					<td>
+						<a asp-controller="Bestemming" asp-action="index" asp-route-code="@bestemming.Code">@bestemming.Plaats</a>
+					</td>
+					<td>@bestemming.Land.Naam</td>
+					<td>@bestemming.Land.Werelddeel.Naam</td>
+				</tr>
+			}
+		}
+	</tbody>
+</table>

@@ -17,4 +17,14 @@ public class SQLBestemmingRepository(ReizenDbContext context) : IBestemmingRepos
                     .OrderBy(b => b.Plaats)
                     .AsNoTracking()
                     .ToListAsync();
+
+    public async Task<IEnumerable<Bestemming>> GetBestemmingenMet(string zoekterm)
+        => await context.Bestemmingen
+                    .Include(b => b.Land)
+                    .ThenInclude(l => l.Werelddeel)
+                    .Where(b => b.Plaats.Contains(zoekterm))
+                    .OrderBy(b => b.Plaats)
+                    .ThenBy(b => b.Land)
+                    .AsNoTracking()
+                    .ToListAsync();
 }
