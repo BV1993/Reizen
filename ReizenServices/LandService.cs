@@ -8,8 +8,8 @@ namespace ReizenServices;
 
 public class LandService(ILandRepository landRepository)
 {
-    public Land? Get(int id)
-        => landRepository.Get(id);
-    public IEnumerable<Land> GetLandenVanWerelddeel(int werelddeelId)
-        => landRepository.GetLandenVanWerelddeel(werelddeelId);
+    public async Task<Land?> Get(int id)
+        => await landRepository.Get(id);
+    public async Task<IEnumerable<Land>> GetLandenVanWerelddeel(int werelddeelId)
+        => await landRepository.GetLandenVanWerelddeel(werelddeelId);
 }

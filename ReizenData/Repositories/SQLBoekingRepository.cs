@@ -7,7 +7,7 @@ namespace ReizenData.Repositories;
 
 public class SQLBoekingRepository(ReizenDbContext context) : IBoekingRepository
 {
-    public int Add(int reisId, int klantId, DateOnly geboektOp, int aantalVolwassenen, int aantalKinderen, bool annulatieVerzekering)
+    public async Task<int> Add(int reisId, int klantId, DateOnly geboektOp, int aantalVolwassenen, int aantalKinderen, bool annulatieVerzekering)
     {
         Boeking boeking = new Boeking()
         {
@@ -18,8 +18,8 @@ public class SQLBoekingRepository(ReizenDbContext context) : IBoekingRepository
             AantalKinderen = aantalKinderen,
             AnnulatieVerzekering = annulatieVerzekering
         };
-        context.Boekingen.Add(boeking);
-        context.SaveChanges();
+        await context.Boekingen.AddAsync(boeking);
+        await context.SaveChangesAsync();
         return boeking.Id;
     }
 }

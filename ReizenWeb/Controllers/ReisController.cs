@@ -11,13 +11,13 @@ public class ReisController(
     KlantService klantService
 ):Controller
 {
-    public IActionResult Index(int reisId)
+    public async Task<IActionResult> Index(int reisId)
     {
-        var reis = reisService.Get(reisId);
+        var reis = await reisService.Get(reisId);
         return View(new ZoekKlantViewModel()
         {
             ReisId = reis.Id,
-            Bestemming = bestemmingService.Get(reis.Bestemmingcode).Plaats,
+            Bestemming = (await bestemmingService.Get(reis.Bestemmingcode)).Plaats,
             Vertrek = reis.Vertrek,
             AantalDagen = reis.AantalDagen,
             PrijsPerPersoon = reis.PrijsPerPersoon
@@ -25,11 +25,11 @@ public class ReisController(
     }
 
     [HttpGet]
-    public IActionResult KlantZoeken(ZoekKlantViewModel model)
+    public async Task<IActionResult> KlantZoeken(ZoekKlantViewModel model)
     {
         if (this.ModelState.IsValid)
         {
-            model.Klanten = klantService.GetKlantenMetInFamilienaam(model.Zoekterm);
+            model.Klanten = await klantService.GetKlantenMetInFamilienaam(model.Zoekterm);
         }
         return View(nameof(Index), model);
     }

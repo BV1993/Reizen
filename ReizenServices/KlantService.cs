@@ -8,9 +8,9 @@ namespace ReizenServices;
 
 public class KlantService(IKlantRepository klantRepository)
 {
-    public Klant? Get(int id)
-        => klantRepository.Get(id);
+    public async Task<Klant?> Get(int id)
+        => await klantRepository.Get(id);
 
-    public IEnumerable<Klant> GetKlantenMetInFamilienaam(string zoekterm)
-        => klantRepository.GetKlantenMetInFamilienaam(zoekterm);
+    public async Task<IEnumerable<Klant>> GetKlantenMetInFamilienaam(string zoekterm)
+        => await klantRepository.GetKlantenMetInFamilienaam(zoekterm);
 }

@@ -8,9 +8,9 @@ namespace ReizenServices;
 
 public class WerelddeelService(IWerelddeelRepository werelddeelRepository)
 {
-    public Werelddeel Get(int id)
-        => werelddeelRepository.Get(id);
+    public async Task<Werelddeel?> Get(int id)
+        => await werelddeelRepository.Get(id);
 
-    public IEnumerable<Werelddeel> GetAll()
-        => werelddeelRepository.GetAll();
+    public async Task<IEnumerable<Werelddeel>> GetAll()
+        => await werelddeelRepository.GetAll();
 }

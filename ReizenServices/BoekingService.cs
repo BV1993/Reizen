@@ -7,6 +7,6 @@ namespace ReizenServices;
 
 public class BoekingService(IBoekingRepository boekingRepository)
 {
-    public int Add(int reisId, int klantId, DateOnly geboektOp, int aantalVolwassenen, int aantalKinderen, bool annulatieVerzekering)
-        => boekingRepository.Add(reisId, klantId, geboektOp, aantalVolwassenen, aantalKinderen, annulatieVerzekering);
+    public async Task<int> Add(int reisId, int klantId, DateOnly geboektOp, int aantalVolwassenen, int aantalKinderen, bool annulatieVerzekering)
+        => await boekingRepository.Add(reisId, klantId, geboektOp, aantalVolwassenen, aantalKinderen, annulatieVerzekering);
 }

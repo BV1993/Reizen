@@ -8,12 +8,13 @@ namespace ReizenData.Repositories;
 
 public class SQLBestemmingRepository(ReizenDbContext context) : IBestemmingRepository
 {
-    public Bestemming? Get(string code)
-        => context.Bestemmingen.Find(code);
+    public async Task<Bestemming?> Get(string code)
+        => await context.Bestemmingen.FindAsync(code);
 
-    public IEnumerable<Bestemming> GetBestemmingenVanLand(int landId)
-        => context.Bestemmingen
-                .Where(b => b.Landid == landId)
-                .OrderBy(b => b.Plaats)
-                .AsNoTracking();
+    public async Task<IEnumerable<Bestemming>> GetBestemmingenVanLand(int landId)
+        => await context.Bestemmingen
+                    .Where(b => b.Landid == landId)
+                    .OrderBy(b => b.Plaats)
+                    .AsNoTracking()
+                    .ToListAsync();
 }

@@ -10,15 +10,9 @@ namespace ReizenWeb.Controllers;
 
 public class HomeController(WerelddeelService werelddeelService) : Controller
 {
-    private readonly WerelddeelService _werelddeelService;
-    public HomeController(WerelddeelService werelddeelService)
+    public async Task<IActionResult> Index()
     {
-        _werelddeelService = werelddeelService;
-    }
-
-    public IActionResult Index()
-    {
-        return View(_werelddeelService.GetAll());
+        return View(await werelddeelService.GetAll());
     }
     
     public IActionResult Privacy()

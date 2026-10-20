@@ -7,6 +7,6 @@ namespace ReizenData.Repositories;
 
 public interface IWerelddeelRepository
 {
-    Werelddeel? Get(int id);
-    IEnumerable<Werelddeel> GetAll();
+    Task<Werelddeel?> Get(int id);
+    Task<IEnumerable<Werelddeel>> GetAll();
 }

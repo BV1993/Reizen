@@ -12,15 +12,15 @@ public class BoekenController(
     BoekingService boekingService
 ):Controller
 {
-    public IActionResult Index(int reisId, int klantId)
+    public async Task<IActionResult> Index(int reisId, int klantId)
     {
-        Reis reis = reisService.Get(reisId);
-        Klant klant = klantService.Get(klantId);
+        Reis reis = await reisService.Get(reisId);
+        Klant klant =  await klantService.Get(klantId);
         return View(new BoekReisViewModel()
         {
             ReisId = reisId,
             KlantId = klantId,
-            Bestemming = bestemmingService.Get(reis.Bestemmingcode).Plaats,
+            Bestemming = (await bestemmingService.Get(reis.Bestemmingcode)).Plaats,
             Vertrek = reis.Vertrek,
             AantalDagen = reis.AantalDagen,
             PrijsPerPersoon = reis.PrijsPerPersoon,
@@ -32,11 +32,11 @@ public class BoekenController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult BoekenVerwerking(BoekReisViewModel model)
+    public async Task<IActionResult> BoekenVerwerking(BoekReisViewModel model)
     {
         if (this.ModelState.IsValid)
         {
-            int boekingId = boekingService.Add(
+            int boekingId = await boekingService.Add(
                 model.ReisId,
                 model.KlantId,
                 DateOnly.FromDateTime(DateTime.Now),
@@ -44,7 +44,7 @@ public class BoekenController(
                 model.AantalKinderen,
                 model.AnnulatieVerzekering
             );
-            reisService.AddReizigers(model.ReisId, model.AantalVolwassenen, model.AantalKinderen);
+            await reisService.AddReizigers(model.ReisId, model.AantalVolwassenen, model.AantalKinderen);
             return RedirectToAction(nameof(BoekenSuccesvol), new { boekingId = boekingId });
         }
         return View(nameof(Index), model);

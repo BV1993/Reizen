@@ -10,9 +10,9 @@ public class WerelddeelController(
     LandService landService
 ):Controller
 {
-    public IActionResult Index(int werelddeelId)
+    public async Task<IActionResult> Index(int werelddeelId)
     {
-        ViewBag.Werelddeel = werelddeelService.Get(werelddeelId).Naam;
-        return View(landService.GetLandenVanWerelddeel(werelddeelId));
+        ViewBag.Werelddeel = (await werelddeelService.Get(werelddeelId)).Naam;
+        return View(await landService.GetLandenVanWerelddeel(werelddeelId));
     }
 }

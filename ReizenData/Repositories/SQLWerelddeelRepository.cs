@@ -8,11 +8,12 @@ namespace ReizenData.Repositories;
 
 public class SQLWerelddeelRepository(ReizenDbContext context) : IWerelddeelRepository
 {
-    public Werelddeel? Get(int id)
-        => context.Werelddelen.Find(id);
+    public async Task<Werelddeel?> Get(int id)
+        => await context.Werelddelen.FindAsync(id);
 
-    public IEnumerable<Werelddeel> GetAll()
-        => context.Werelddelen
-                .OrderBy(w => w.Naam)
-                .AsNoTracking();
-}
+    public async Task<IEnumerable<Werelddeel>> GetAll()
+        => await context.Werelddelen
+                    .OrderBy(w => w.Naam)
+                    .AsNoTracking()
+                    .ToListAsync();
+    }

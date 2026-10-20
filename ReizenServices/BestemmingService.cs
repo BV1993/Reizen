@@ -8,9 +8,9 @@ namespace ReizenServices;
 
 public class BestemmingService(IBestemmingRepository bestemmingRepository)
 {
-    public Bestemming? Get(string code)
-        => bestemmingRepository.Get(code);
+    public async Task<Bestemming?> Get(string code)
+        => await bestemmingRepository.Get(code);
 
-    public IEnumerable<Bestemming> GetBestemmingenVanLand(int landId)
-        => bestemmingRepository.GetBestemmingenVanLand(landId);
+    public async Task<IEnumerable<Bestemming>> GetBestemmingenVanLand(int landId)
+        => await bestemmingRepository.GetBestemmingenVanLand(landId);
 }

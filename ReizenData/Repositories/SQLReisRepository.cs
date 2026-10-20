@@ -8,23 +8,24 @@ namespace ReizenData.Repositories;
 
 public class SQLReisRepository(ReizenDbContext context) : IReisRepository
 {
-    public Reis? Get(int id)
-        => context.Reizen
-                .Include(r => r.BestemmingcodeNavigation)
-                .FirstOrDefault(r => r.Id == id);
+    public async Task<Reis?> Get(int id)
+        => await context.Reizen
+                    .Include(r => r.BestemmingcodeNavigation)
+                    .FirstOrDefaultAsync(r => r.Id == id);
 
-    public IEnumerable<Reis> GetReizenVanBestemming(string code)
-        => context.Reizen
-                .Where(r => r.Bestemmingcode == code)
-                .OrderBy(r => r.Vertrek)
-                .AsNoTracking();
+    public async Task<IEnumerable<Reis>> GetReizenVanBestemming(string code)
+        => await context.Reizen
+                    .Where(r => r.Bestemmingcode == code)
+                    .OrderBy(r => r.Vertrek)
+                    .AsNoTracking()
+                    .ToListAsync();
 
-    public void AddReizigers(int reisId, int aantalVolwassenen, int aantalKinderen)
+    public async Task AddReizigers(int reisId, int aantalVolwassenen, int aantalKinderen)
     {
         var reis = context.Reizen.Find(reisId);
         reis.AantalVolwassenen += aantalVolwassenen;
         reis.AantalKinderen += aantalKinderen;
         context.Update(reis);
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 }

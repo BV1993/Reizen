@@ -9,9 +9,9 @@ public class BestemmingController(
     ReisService reisService
 ):Controller
 {
-    public IActionResult Index(string code)
+    public async Task<IActionResult> Index(string code)
     {
-        ViewBag.Plaats = bestemmingService.Get(code).Plaats;
-        return View(reisService.GetReizenVanBestemming(code));
+        ViewBag.Plaats = (await bestemmingService.Get(code)).Plaats;
+        return View(await reisService.GetReizenVanBestemming(code));
     }
 }
