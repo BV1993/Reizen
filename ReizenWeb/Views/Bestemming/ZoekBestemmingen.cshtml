@@ -2,9 +2,9 @@
 @{
 	ViewData["Titel"] = "Zoek bestemming";
 }
-<form asp-action="ZoekBestemmingen" method="get">
+<form asp-action="ZoekBestemmingenVerwerken" method="get">
 	<label asp-for="Zoekterm"></label>
-	<input asp-for="Zoekterm" />
+	<input asp-for="Zoekterm" autofocus />
 	<input type="submit" value="Zoek" class="btn btn-primary" />
 	<span asp-validation-for="Zoekterm" class="text-danger"></span>
 </form>
@@ -17,13 +17,13 @@
 		</tr>
 	</thead>
 	<tbody>
-		@if(Model.Bestemmingen.Count() != 0)
+		@if (Model.Bestemmingen.Count() != 0)
 		{
-			foreach(var bestemming in Model.Bestemmingen)
+			foreach (var bestemming in Model.Bestemmingen)
 			{
 				<tr>
 					<td>
-						<a asp-controller="Bestemming" asp-action="index" asp-route-code="@bestemming.Code">@bestemming.Plaats</a>
+						<a asp-action="Index" asp-route-code="@bestemming.Code">@bestemming.Plaats</a>
 					</td>
 					<td>@bestemming.Land.Naam</td>
 					<td>@bestemming.Land.Werelddeel.Naam</td>
