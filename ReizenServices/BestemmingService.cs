@@ -6,17 +6,11 @@ using System.Text;
 
 namespace ReizenServices;
 
-public class BestemmingService
+public class BestemmingService(IBestemmingRepository bestemmingRepository)
 {
-    private readonly IBestemmingRepository _bestemmingRepository;
-    public BestemmingService(IBestemmingRepository bestemmingRepository)
-    {
-        _bestemmingRepository = bestemmingRepository;
-    }
-
     public Bestemming? Get(string code)
-        => _bestemmingRepository.Get(code);
+        => bestemmingRepository.Get(code);
 
     public IEnumerable<Bestemming> GetBestemmingenVanLand(int landId)
-        => _bestemmingRepository.GetBestemmingenVanLand(landId);
+        => bestemmingRepository.GetBestemmingenVanLand(landId);
 }

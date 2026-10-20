@@ -5,29 +5,19 @@ using ReizenWeb.Models;
 
 namespace ReizenWeb.Controllers;
 
-public class ReisController : Controller
+public class ReisController(
+    BestemmingService bestemmingService,
+    ReisService reisService,
+    KlantService klantService
+):Controller
 {
-    private readonly BestemmingService _bestemmingService;
-    private readonly ReisService _reisService;
-    private readonly KlantService _klantService;
-    public ReisController(
-        BestemmingService bestemmingService,
-        ReisService reisService,
-        KlantService klantService
-    )
-    {
-        _bestemmingService = bestemmingService;
-        _reisService = reisService;
-        _klantService = klantService;
-    }
-
     public IActionResult Index(int reisId)
     {
-        var reis = _reisService.Get(reisId);
+        var reis = reisService.Get(reisId);
         return View(new ZoekKlantViewModel()
         {
             ReisId = reis.Id,
-            Bestemming = _bestemmingService.Get(reis.Bestemmingcode).Plaats,
+            Bestemming = bestemmingService.Get(reis.Bestemmingcode).Plaats,
             Vertrek = reis.Vertrek,
             AantalDagen = reis.AantalDagen,
             PrijsPerPersoon = reis.PrijsPerPersoon
@@ -39,7 +29,7 @@ public class ReisController : Controller
     {
         if (this.ModelState.IsValid)
         {
-            model.Klanten = _klantService.GetKlantenMetInFamilienaam(model.Zoekterm);
+            model.Klanten = klantService.GetKlantenMetInFamilienaam(model.Zoekterm);
         }
         return View(nameof(Index), model);
     }

@@ -5,14 +5,8 @@ using System.Text;
 
 namespace ReizenData.Repositories;
 
-public class SQLBoekingRepository:IBoekingRepository
+public class SQLBoekingRepository(ReizenDbContext context) : IBoekingRepository
 {
-    private readonly ReizenDbContext _context;
-    public SQLBoekingRepository(ReizenDbContext context)
-    {
-        _context = context;
-    }
-
     public int Add(int reisId, int klantId, DateOnly geboektOp, int aantalVolwassenen, int aantalKinderen, bool annulatieVerzekering)
     {
         Boeking boeking = new Boeking()
@@ -24,8 +18,8 @@ public class SQLBoekingRepository:IBoekingRepository
             AantalKinderen = aantalKinderen,
             AnnulatieVerzekering = annulatieVerzekering
         };
-        _context.Boekingen.Add(boeking);
-        _context.SaveChanges();
+        context.Boekingen.Add(boeking);
+        context.SaveChanges();
         return boeking.Id;
     }
 }

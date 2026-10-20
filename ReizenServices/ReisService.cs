@@ -6,20 +6,14 @@ using System.Text;
 
 namespace ReizenServices;
 
-public class ReisService
+public class ReisService(IReisRepository reisRepository)
 {
-    private readonly IReisRepository _reisRepository;
-    public ReisService(IReisRepository reisRepository)
-    {
-        _reisRepository = reisRepository;
-    }
-
     public Reis? Get(int id)
-        => _reisRepository.Get(id);
+        => reisRepository.Get(id);
 
     public IEnumerable<Reis> GetReizenVanBestemming(string code)
-        => _reisRepository.GetReizenVanBestemming(code);
+        => reisRepository.GetReizenVanBestemming(code);
 
     public void AddReizigers(int reisId, int aantalVolwassenen, int aantalKinderen)
-        => _reisRepository.AddReizigers(reisId, aantalVolwassenen, aantalKinderen);
+        => reisRepository.AddReizigers(reisId, aantalVolwassenen, aantalKinderen);
 }

@@ -5,14 +5,8 @@ using System.Text;
 
 namespace ReizenServices;
 
-public class BoekingService
+public class BoekingService(IBoekingRepository boekingRepository)
 {
-    private readonly IBoekingRepository _boekingRepository;
-    public BoekingService(IBoekingRepository boekingRepository)
-    {
-        _boekingRepository = boekingRepository;
-    }
-
     public int Add(int reisId, int klantId, DateOnly geboektOp, int aantalVolwassenen, int aantalKinderen, bool annulatieVerzekering)
-        => _boekingRepository.Add(reisId, klantId, geboektOp, aantalVolwassenen, aantalKinderen, annulatieVerzekering);
+        => boekingRepository.Add(reisId, klantId, geboektOp, aantalVolwassenen, aantalKinderen, annulatieVerzekering);
 }

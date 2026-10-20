@@ -6,19 +6,13 @@ using System.Text;
 
 namespace ReizenData.Repositories;
 
-public class SQLWerelddeelRepository : IWerelddeelRepository
+public class SQLWerelddeelRepository(ReizenDbContext context) : IWerelddeelRepository
 {
-    private readonly ReizenDbContext _context;
-    public SQLWerelddeelRepository(ReizenDbContext context)
-    {
-        _context = context;
-    }
-
     public Werelddeel? Get(int id)
-        => _context.Werelddelen.Find(id);
+        => context.Werelddelen.Find(id);
 
     public IEnumerable<Werelddeel> GetAll()
-        => _context.Werelddelen
+        => context.Werelddelen
                 .OrderBy(w => w.Naam)
                 .AsNoTracking();
 }

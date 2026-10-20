@@ -6,19 +6,13 @@ using System.Text;
 
 namespace ReizenData.Repositories;
 
-public class SQLLandRepository : ILandRepository
+public class SQLLandRepository(ReizenDbContext context) : ILandRepository
 {
-    private readonly ReizenDbContext _context;
-    public SQLLandRepository(ReizenDbContext context)
-    {
-        _context = context;
-    }
-
     public Land? Get(int id)
-        => _context.Landen.Find(id);
+        => context.Landen.Find(id);
 
     public IEnumerable<Land> GetLandenVanWerelddeel(int werelddeelId)
-        => _context.Landen
+        => context.Landen
                 .Where(l => l.Werelddeelid == werelddeelId)
                 .OrderBy(l => l.Naam)
                 .AsNoTracking();
